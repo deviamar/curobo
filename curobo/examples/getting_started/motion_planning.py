@@ -70,7 +70,7 @@ Step 3: Understand the pipeline
 
 **Pose-to-pose planning** walks through five stages:
 
-1. **Initialize MotionPlanner**: Load the robot config (``franka.yml``) and a
+1. **Initialize MotionPlanner**: Load the robot config (``giava_curobo.yml``) and a
    scene (``collision_test.yml``). The ``warmup()`` call pre-compiles CUDA
    graphs for faster subsequent planning calls.
 
@@ -198,7 +198,7 @@ def pose_planning_example(output_dir: Optional[Path] = None):
     if output_dir is None:
         output_dir = _get_output_dir()
     config = MotionPlannerCfg.create(
-        robot="franka.yml",
+        robot="giava_curobo.yml",
         scene_model="collision_test.yml",
     )
     planner = MotionPlanner(config)
@@ -251,7 +251,7 @@ def grasp_planning_example(output_dir: Optional[Path] = None):
     if output_dir is None:
         output_dir = _get_output_dir()
     config = MotionPlannerCfg.create(
-        robot="franka.yml",
+        robot="giava_curobo.yml",
         scene_model="collision_test.yml",
         max_goalset=10,
     )
@@ -337,7 +337,7 @@ def grasp_planning_example(output_dir: Optional[Path] = None):
         return False
 
 
-def interactive_motion_planning(robot_file="franka.yml", scene_file="collision_test.yml", port=8080):
+def interactive_motion_planning(robot_file="giava_curobo.yml", scene_file="collision_test.yml", port=8080):
     """Launch an interactive Viser viewer for motion planning.
 
     Provides a web-based 3D viewer where you can:
@@ -590,8 +590,8 @@ def main():
     parser.add_argument(
         "--robot",
         type=str,
-        default="franka.yml",
-        help="Robot config file (default: franka.yml)",
+        default="giava_curobo.yml",
+        help="Robot config file (default: giava_curobo.yml)",
     )
     parser.add_argument(
         "--scene",
